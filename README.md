@@ -6,18 +6,21 @@ Logo, mascots, brand kit and website for a matcha pop-up at parties and events, 
 
 **Everything here is a first version.** The name, the logo, the mascots and the drinks are not signed off, and the email and Instagram on the website are made up. What is settled, what is a guess and what is left to do is in [HANDOFF.md](HANDOFF.md#where-things-stand).
 
+**See it: [bork-tech.github.io/same-same](https://bork-tech.github.io/same-same/)**
+
 ## Start here
 
 | You want to | Go to |
 |---|---|
-| See the website | Download the repo, then open `Website/index.html`. There are [pictures](#the-website) below |
-| See the brand rules | Open `Brand kit/index.html` the same way |
+| See the website | [Open it](https://bork-tech.github.io/same-same/Website/), or see the [pictures](#the-website) below |
+| See the brand rules and download logos | [Open the brand kit](https://bork-tech.github.io/same-same/Brand%20kit/) |
+| Meet the mascots | [Open Sam and Sammy](https://bork-tech.github.io/same-same/Mascot/Animations/Page/) |
 | Get a logo or mascot file | `Mascot` and `Logos without mascot`. [START HERE.txt](START%20HERE.txt) says which file suits which job |
 | Work on the design | [docs/DESIGN.md](docs/DESIGN.md) |
 | Know what's decided and what's next | [HANDOFF.md](HANDOFF.md) |
 | Change the website | `Source/site/index.html`, then the build step in [AGENTS.md](AGENTS.md#changing-the-website) |
 
-GitHub shows web pages as code, so to see one, press the green **Code** button, choose **Download ZIP**, unzip it and double-click the page.
+To get every file at once, press the green **Code** button and choose **Download ZIP**.
 
 ## Working on it with an AI
 

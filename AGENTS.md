@@ -21,6 +21,7 @@ Read these before you change anything:
 | Path | What it is | Edit it? |
 |---|---|---|
 | `Source/site/` | The editable website: one page of HTML, CSS and JavaScript, no framework, no packages | Yes |
+| `index.html` | Front page of the preview links | Yes |
 | `Website/` | The finished website, built from `Source/site` | No, build it |
 | `Brand kit/` | The brand guide, a web page of its own | Yes, `index.html` |
 | `Mascot/`, `Logos without mascot/` | Finished artwork | No |
@@ -52,6 +53,19 @@ There are no automated tests. Check these by hand, or with a browser tool:
 - with "reduce motion" turned on
 - on a real phone, if anyone can
 
-## Putting it online
+## The preview links
 
-It isn't online yet. Any static web host works: upload the contents of `Website`. The booking form only writes a message to copy or email. It doesn't send anything. Don't publish it while the contact details are placeholders, unless the owners say so.
+GitHub Pages serves the `main` branch of this repo at https://bork-tech.github.io/same-same/. Anything pushed to `main` shows there a minute or so later.
+
+- `index.html` at the top of the repo is the front page of the preview. It links to `Website`, `Brand kit` and `Mascot/Animations/Page`.
+- Those links use the folder names, so renaming a folder breaks them. The brand kit's download buttons also rely on `Mascot` and `Logos without mascot`.
+- `.nojekyll` makes GitHub serve the files as they are. Keep it.
+- This repo and the preview are public. Don't put private details, passwords or keys in either.
+
+## Launching for real
+
+The preview is for looking, not for customers. Any static web host works for the real site: upload the contents of `Website`. Before that:
+
+1. Replace the placeholders in `CONFIG` and the drinks.
+2. Remove `<meta name="robots" content="noindex">` from `Source/site/index.html`, then build. It asks search engines to leave the preview out.
+3. Remember that the booking form only writes a message to copy or email. It doesn't send anything.

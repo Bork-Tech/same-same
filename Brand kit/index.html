@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <title>Same Same brand kit</title>
 <meta name="claude:search" content="Brand kit and style guide for Same Same, a matcha pop-up. Drag the split at the top to stretch the wordmark, download the logos as SVG or PNG, and click a colour to copy its code. Also covers type, sample wording, common mistakes, and mockups of cups, a menu board, a pop-up bar, an Instagram post, a tote and stickers. Big flat fields of matcha green and cherry pink with heavy rounded lettering. Includes the mascot pair as still and animated logos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -411,11 +412,15 @@ const mq=matchMedia('(max-width:759px)');mq.addEventListener('change',popup);
 let sayT;const say=m=>{$('say').textContent=m;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',2400)};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const v=b.dataset.c[0]=='#'&&$(b.dataset.c.slice(1))?$(b.dataset.c.slice(1)).textContent:b.dataset.c;
   try{await navigator.clipboard.writeText(v);say(v.length>40?'Copied the reply':'Copied '+v)}catch{say(v.length>40?'Copying is blocked here. Select the text instead.':'Copying is blocked here. It is '+v)}});
-(async()=>{let d=null;try{d=await window.claude?.use?.('downloads')}catch{}if(!d)return;
-  document.querySelectorAll('.dl').forEach(box=>{const fs=box.dataset.f.split(' ');
-    const label=f=>fs.length<2||/loop$/.test(f)?'':/lockup$/.test(f)?'Ink ':/-3d$/.test(f)?'3D ':/flat$/.test(f)?'Colour ':/flat-ink$/.test(f)?'One colour ':/ink$/.test(f)?'Ink ':/milk$/.test(f)?'Milk ':/split$/.test(f)?'Split ':'Matcha ';
-    box.insertAdjacentHTML('afterbegin','<span>Download</span>');fs.forEach(f0=>{const own=f0.match(/^(.*)\.(\w+)$/),f=own?own[1]:f0;(own?[own[2]]:['svg','png']).forEach(x=>{const b=document.createElement('button');b.className='btn';b.textContent=label(f)+x.toUpperCase();b.setAttribute('aria-label',`Download ${f.replace('mascot/','').replace(/-/g,' ')} ${x.toUpperCase()}`);
-      b.onclick=async()=>{try{const r=await fetch(`${f.includes('/')?'':'logo/'}${f}.${x}`);if(!r.ok)throw 0;const data=new Blob([await r.arrayBuffer()],{type:{svg:'image/svg+xml',png:'image/png',gif:'image/gif',mp4:'video/mp4',webm:'video/webm'}[x]});await d.save({filename:`same-same-${f.replace('mascot/sames-','mascot-')}.${x}`,data})}catch{say('That file was not saved. Try again.')}};box.append(b)})});box.hidden=false})})();
+/* Download links point at the finished files in the folders next to this one, so keep those folders together. */
+const folder=f=>/green/.test(f)?'../Mascot/Green alone/':/pink/.test(f)?'../Mascot/Pink alone/':/^mascot/.test(f)?'../Mascot/Together/':'../Logos without mascot/';
+document.querySelectorAll('.dl').forEach(box=>{const fs=box.dataset.f.split(' ');
+  const label=f=>fs.length<2||/loop$/.test(f)?'':/lockup$/.test(f)?'Ink ':/-3d$/.test(f)?'3D ':/flat$/.test(f)?'Colour ':/flat-ink$/.test(f)?'One colour ':/ink$/.test(f)?'Ink ':/milk$/.test(f)?'Milk ':/split$/.test(f)?'Split ':'Matcha ';
+  box.insertAdjacentHTML('afterbegin','<span>Download</span>');
+  fs.forEach(f0=>{const own=f0.match(/^(.*)\.(\w+)$/),f=own?own[1]:f0,name=f.replace('mascot/','');
+    (own?[own[2]]:['svg','png']).forEach(x=>{const a=document.createElement('a');a.className='btn';a.style.textDecoration='none';a.textContent=label(f)+x.toUpperCase();
+      a.href=encodeURI(folder(f)+name)+'.'+x;a.download=`same-same-${name.replace('sames-','mascot-')}.${x}`;a.setAttribute('aria-label',`Download ${name.replace(/-/g,' ')} ${x.toUpperCase()}`);box.append(a)})});
+  box.hidden=false});
 }
 </script>
 <script>

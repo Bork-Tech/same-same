@@ -18,7 +18,7 @@ Two friends are starting matcha pop-ups at parties and events, as a side busines
 | Logo, mascot, brand kit | Made. No final sign-off from the two friends yet. |
 | Mascot names | Sam and Sammy, picked by Tylor. The two friends have not signed off yet. |
 | Animations | 13 made. Not on the website or in the brand kit yet, and neither uses the names yet. |
-| Website | Made, not online for the public. Contact details are fake. |
+| Website | Made. There is a preview at https://bork-tech.github.io/same-same/, but it hasn't launched. Contact details are fake. |
 | Drinks menu | Not final. Recipes are still being tested. |
 
 ## Still to do
@@ -30,7 +30,7 @@ Two friends are starting matcha pop-ups at parties and events, as a side busines
 5. **Get the real menu,** plus which milks they use and the real color of the sesame foam. The pictures use guesses.
 6. **Confirm the copy that was made up:** the "We bring" and "You bring" lists (including a plug socket nearby), the event types, the three steps, the drink descriptions and the sample replies in the brand kit.
 7. **Decide how bookings arrive.** The form only writes a message to copy or email. A form service or booking tool would be needed to send it.
-8. **Put the site online:** upload the contents of the `Website` folder to any static web host.
+8. **Launch the site:** `AGENTS.md` lists the steps. The preview asks search engines to stay away, and that has to come out first.
 9. **Add Sam and Sammy to the website and brand kit:** their names, and any animations worth using.
 
 ## The brand
@@ -117,7 +117,8 @@ Keep these when changing it, because they are the white-page fix:
 |---|---|
 | `START HERE.txt` | Which file to use for what, for non-designers |
 | `HANDOFF.md` | This file |
-| `README.md` | The front page, for people |
+| `README.md` | The front page of the repo, for people |
+| `index.html` | The front page of the preview links |
 | `AGENTS.md`, `CLAUDE.md` | Instructions that AI tools read by themselves |
 | `docs/DESIGN.md` | The design guide, for a designer |
 | `docs/images` | Pictures of the whole website, on a computer and a phone |
