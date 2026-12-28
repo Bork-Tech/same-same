@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+Source/animations/frames/
+Source/animations/out/
+Source/animations/package*.json

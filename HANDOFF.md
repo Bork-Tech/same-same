@@ -2,9 +2,9 @@
 
 Last updated 28 December 2026.
 
-**For the person:** paste this whole file into a new AI chat, or upload it. Then say what you want to work on. Upload the files it names when the AI asks for them. They are all in `same-same-files.zip`.
+**For the person:** if your AI tool can open this repo, it will find what it needs by itself. In a normal AI chat, paste or upload this file, say what you want to work on, and upload the files it names when the AI asks for them.
 
-**For the AI:** this is everything you need to carry on. You have none of the earlier chat. Ask for a file rather than redrawing or guessing what is in it.
+**For the AI:** this is the state of the project and the brand in short. You have none of the earlier chat. If you can open the repo, `AGENTS.md` has the working rules and `docs/DESIGN.md` has the design details. Ask for a file rather than redrawing or guessing what is in it.
 
 ## What this is
 
@@ -104,19 +104,23 @@ One page, plain HTML, CSS and JavaScript, no framework. In order: opening screen
 - **Opening screen:** two glasses in front of the giant stretching name. Dragging moves the split, and a picker changes the second drink and color.
 - **Computers** get live 3D glasses and mascots. **Phones** get pictures of the glasses and a video of the mascots, with a button to load the live mascots.
 - **To edit it,** use `Source/site/index.html`. Contact details, drinks, events, steps and lists sit together at the top of its script, under `EDIT HERE`. One line is one drink.
-- `Website/index.html` is the finished copy, with the pictures packed inside it. It is large, so don't paste it into a chat. Make changes in `Source/site`, which also runs as it is.
+- `Website/index.html` is the finished copy, with the pictures packed inside it. It is large, so don't paste it into a chat. Make changes in `Source/site`, which also runs as it is, then run `python3 Source/scripts/build_site.py` to remake the finished copy.
 
 Keep these when changing it, because they are the white-page fix:
 - The font must never hold up the page.
 - Phones must not start 3D by themselves.
 - If 3D fails, the picture version must stay on screen.
 
-## What's in the zip
+## What's in the repo
 
 | Folder or file | What it holds |
 |---|---|
 | `START HERE.txt` | Which file to use for what, for non-designers |
 | `HANDOFF.md` | This file |
+| `README.md` | The front page, for people |
+| `AGENTS.md`, `CLAUDE.md` | Instructions that AI tools read by themselves |
+| `docs/DESIGN.md` | The design guide, for a designer |
+| `docs/images` | Pictures of the whole website, on a computer and a phone |
 | `Mascot/Together` | Both characters: still, animated, profile picture. `sames-lockup` is the main logo, with the name |
 | `Mascot/Green alone`, `Mascot/Pink alone` | Sam alone and Sammy alone, in 3D, flat and one color |
 | `Mascot/Animations` | The 13 moves: `Page`, `Videos`, `GIFs` and `Stickers` |
@@ -124,7 +128,7 @@ Keep these when changing it, because they are the white-page fix:
 | `Brand kit` | The brand guide as a web page. Open `index.html` |
 | `Website` | The finished site, ready to upload |
 | `Source/site` | The editable site |
-| `Source/scripts` | The scripts that drew the logos and mascots. Their folder paths need changing to run elsewhere |
+| `Source/scripts` | `build_site.py` makes `Website`. The rest drew the logos and mascots, and their folder paths need changing before they run |
 | `Source/animations` | The code that draws the 13 moves, with steps in `README.txt` |
 
 Key files for a new chat: this document, `Mascot/Together/sames-lockup.png` and `Mascot/Together/sames-3d.png` for the look, `Source/site/index.html` for website work, and `Source/animations/moves.js` for new moves.
