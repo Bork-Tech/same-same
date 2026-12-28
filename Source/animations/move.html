@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style><body><script src=three.min.js></script><script src=mascot-moves.js></script><script src=moves.js></script>
+<script>let api,cv;function go(n,px){cv=document.createElement('canvas');cv.style.cssText=`width:${px}px;height:${px}px`;document.body.append(cv);api=mountMove(n,cv,px);return MOVES[n].L}
+function png(){api.draw();return cv.toDataURL('image/png')}</script>

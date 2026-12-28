@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet Sam and Sammy</title>
+<meta name="claude:search" content="Character page for Sam and Sammy, the two matcha mascots of Same Same. It introduces each character and plays 13 looping 3D animations: solo moves for each and moves together. Tap any one to pause or play it. Bold matcha green and cherry pink colour fields, like a mascot sheet or sticker gallery.">
+<style>
+:root{color-scheme:light;--matcha:#9CC93F;--cherry:#FF9DBB;--ink:#142008;--milk:#FBFCF4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--milk);color:var(--ink);font:450 17px/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2{font-weight:850;font-variation-settings:"ROND" 100;line-height:1;letter-spacing:-.01em}
+h1{font-size:clamp(44px,8vw,104px)}h1 span{display:block}
+.n{font-stretch:38%}.w{font-stretch:150%}
+h2{font-size:clamp(40px,6vw,76px)}
+h3{font-size:20px;font-weight:800;font-stretch:115%;font-variation-settings:"ROND" 100;line-height:1.2}
+.pad{padding:clamp(28px,5vw,72px) max(16px,5vw)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--milk)}
+.hero>div{align-self:center}.hero p{margin-top:20px;max-width:34ch;font-size:19px}
+.who{background:var(--g)}.who header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(20px,5vw,72px);align-items:end;margin-bottom:28px}
+.who header p{max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px;max-width:1400px;margin:auto}.who header{max-width:1400px;margin-inline:auto}
+.both{background:var(--milk)}
+button{display:block;position:relative;width:100%;padding:0;border:0;background:var(--g,var(--milk));cursor:pointer;color:inherit;font:inherit;aspect-ratio:1;overflow:hidden}
+.both button,.hero button{background:linear-gradient(90deg,var(--matcha) 50%,var(--cherry) 50%)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.solo video{-webkit-mask:linear-gradient(90deg,#0000,#000 5% 95%,#0000),linear-gradient(#0000,#000 5% 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 5% 95%,#0000) intersect,linear-gradient(#0000,#000 5% 95%,#0000)}
+video{display:block;width:100%;height:100%;object-fit:cover}
+button::after{content:"";position:absolute;left:calc(50% - 30px);top:calc(50% - 30px);width:60px;height:60px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M24 19v22l18-11z' fill='%23FBFCF4' stroke='%23FBFCF4' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E");opacity:0}
+button.off::after{opacity:1}
+figcaption{padding-top:12px}figcaption p{font-size:16px;margin-top:2px;max-width:40ch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero button{order:-1}.who header{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.solo .grid figure:first-child{grid-column:1/-1}}
+@media(max-width:400px){figcaption p{font-size:15px}h3{font-size:18px}}
+</style></head><body>
+<section class="hero"><div class="pad"><h1><span class="n">Sam</span><span class="w">Sammy</span></h1><p>Same face, same feet, same cup of matcha. Different everything else.</p></div><button data-v="together-dance-break" aria-label="Dance break, pause or play"></button></section>
+<section class="who solo pad" style="--g:var(--cherry)"><header><h2 class="n">Sam</h2><p>The tall one with the matcha cap. Careful, proud of the whisk, and a bit slow to notice what is going on behind. Takes making a drink very seriously, right up until it is done.</p></header><div class="grid" id="sam"></div></section>
+<section class="who solo pad" style="--g:var(--matcha)"><header><h2 class="w">Sammy</h2><p>The wide one with the cherry cap. Jumps first and thinks later. Fond of snacks, naps and landing on things, and convinced that nobody can see them hiding.</p></header><div class="grid" id="sammy"></div></section>
+<section class="who both pad"><header><h2>Together</h2><p>Sam holds still, Sammy does not. Their signature move is trading shapes: the caps keep their colors and the bodies swap.</p></header><div class="grid" id="together"></div></section>
+<script>
+{
+// One line per move: file name, title, caption.
+const MOVES=[
+['sam-whisk-it','Whisk it','Head down, whisk going, bubbles everywhere.'],
+['sam-whisk-toss','Whisk toss','Up, three spins, caught. Then a twirl, because why not.'],
+['sam-sesame-sneeze','Sesame sneeze','A sprinkle of sesame. A bad idea.'],
+['sammy-big-flip','Big flip','One hop, two hops, all the way over.'],
+['sammy-first-sip','First sip','Gone in one go. Refill, please.'],
+['sammy-power-nap','Power nap','Out cold until the bubble pops.'],
+['together-high-five','High five','The second try counts.'],
+['together-stack-up','Stack up','Sam did not agree to this.'],
+['together-cheers','Cheers','Clink, splash, sip.'],
+['together-peekaboo','Peekaboo','The worst hiding spot at the party.'],
+['together-cherry-catch','Cherry catch','Eyes up, head steady, nailed it.'],
+['together-trade-shapes','Trade shapes','Same, same, but different. And back.']];
+const file=n=>`src="${n}.mp4" poster="${n}.jpg"`;
+const vid=n=>`<video ${file(n)} muted loop playsinline preload="none" tabindex="-1"></video>`;
+for(const[n,t,c]of MOVES)document.getElementById(n.split('-')[0]).insertAdjacentHTML('beforeend',`<figure><button data-v="${n}" aria-label="${t}, pause or play"></button><figcaption><h3>${t}</h3><p>${c}</p></figcaption></figure>`);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,held=new WeakSet();
+const go=(b,on)=>{const v=b.firstElementChild;if(on){const p=v.play();if(p)p.then(()=>b.classList.remove('off'),e=>{if(e.name!=='AbortError')b.classList.add('off')})}else v.pause()};
+const seen=new IntersectionObserver(E=>E.forEach(e=>{const b=e.target;if(!held.has(b))go(b,e.isIntersecting);else if(!e.isIntersecting)go(b,false)}),{threshold:.15});
+document.querySelectorAll('button[data-v]').forEach(b=>{b.innerHTML=vid(b.dataset.v);const v=b.firstElementChild;v.muted=true;
+ if(calm){held.add(b);b.classList.add('off')}
+ b.onclick=()=>{if(v.paused){held.delete(b);go(b,true)}else{held.add(b);v.pause();b.classList.add('off')}};seen.observe(b)});
+// The font loads after the page is already readable, so it can never hold the page up.
+const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght,ROND@25..151,1..1000,0..100&display=swap';document.head.append(l);
+}
+</script></body></html>

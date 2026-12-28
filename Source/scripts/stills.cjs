@@ -1,0 +1,10 @@
+// node stills.cjs : hero render, avatar and PNG copies of the SVGs, written one folder up. Needs the local server on :8123.
+const {chromium}=require('/opt/node-tools/node_modules/playwright'),fs=require('fs'),D=require('path').join(__dirname,'..')+'/';(async()=>{
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+let p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8123/mascot/build/still.html');
+const shot=(w,h,o,ground)=>p.evaluate(({w,h,o,ground})=>{const c=document.createElement('canvas');c.style.cssText=`width:${w}px;height:${h}px;display:block`;document.body.append(c);const d=Sames.mount(c,{manual:true,pixelRatio:1,...eval('('+o+')')});d.step(1);d.draw();const O=document.createElement('canvas');O.width=w;O.height=h;const x=O.getContext('2d');if(ground){x.fillStyle='#9CC93F';x.fillRect(0,0,w,h);x.fillStyle='#FF9DBB';x.fillRect(w*ground,0,w,h)}x.drawImage(c,0,0);const r=O.toDataURL();d.destroy();c.remove();return r},{w,h,o,ground});
+const save=(n,u)=>fs.writeFileSync(D+n,Buffer.from(u.split(',')[1],'base64'));
+save('sames-3d.png',await shot(2000,1300,"{script:(t,A,B)=>{B.Ru+=.5;B.Ro+=.02;B.lean-=.05;A.lean+=.02},view:{tilt:.1,w:4.75,h:3.0875,y:1.27,x:.03}}"));
+save('sames-avatar.png',await shot(1080,1080,"{shadow:false,placeX:i=>i?.5:-.76,script:(t,A,B)=>{A.lean=-.03;B.z=.8;A.yaw=.12;B.yaw=-.1;A.Lo-=.05;A.wx=-.02;A.Ru=.3;A.Ro=.2;B.Lo-=.16;B.Ro-=.12},view:{tilt:.06,w:4.1,h:4.1,y:1.2,x:-.0}}",.5));
+p=await b.newPage();for(const[n,w]of[['sames-flat',2000],['sames-flat-ink',2000],['sames-lockup',2400],['sames-lockup-milk',2400]]){const s=fs.readFileSync(D+n+'.svg','utf8'),v=s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number),h=Math.round(w*v[3]/v[2]);await p.setViewportSize({width:w,height:h});await p.setContent(`<style>body{margin:0}svg{display:block;width:${w}px;height:${h}px}</style>${s}`);await p.screenshot({path:D+n+'.png',omitBackground:true})}
+await b.close()})()

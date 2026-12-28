@@ -1,0 +1,43 @@
+SAME SAME: what's in this folder
+
+Brand kit > index.html   Open this first (double-click, needs internet for the font). Logos, colours, fonts and how to use them.
+Website > index.html     The website. Double-click to look at it. To put it online, upload everything in the Website folder to a web host.
+
+Mascot
+  Together               Both characters. "lockup" is the main logo, with the name. "loop" files are the animated logo.
+  Green alone            Sam, the tall green one.
+  Pink alone             Sammy, the wide pink one.
+  Animations             13 looping moves for Sam and Sammy, no sound.
+    Page > index.html    See them all in one place. Double-click to open.
+    Videos               Square MP4s. Reels, stories, the website.
+    GIFs                 Messages and email.
+    Stickers             Clear background, to put over photos or any color.
+Logos without mascot     Just the name, the small symbol, and round profile pictures.
+HANDOFF.md               To carry on in another AI chat, paste or upload this file there first.
+Source                   The editable website and drawing scripts. Only needed for changes.
+
+WHICH FILE DO I USE?
+  PNG    Instagram, Canva, documents. Clear background, except the profile pictures (avatar) and the split wordmark.
+  SVG    Printers, signs, stickers, shirts. Stays sharp at any size.
+  MP4    Reels and stories.
+  GIF    Messages.
+  WEBM / WEBP   The animated logo and the stickers, with a clear background.
+                The stickers are too big for WhatsApp's sticker maker as they are.
+
+  "3d"    The shiny 3D look. Best big.
+  "flat"  Simple colours. Best for printing.
+  "ink"   One dark colour, for stamps, or for light backgrounds.
+  "milk"  Off-white lettering, for dark backgrounds.
+
+COLOURS
+  Matcha green #9CC93F   Cherry pink #FF9DBB   Dark ink #142008   Milk white #FBFCF4
+  Extras: Sesame #E6CC98   Ube #B79CFF   Mango #FFB938
+
+FONT
+  Google Sans Flex, free from fonts.google.com
+
+BEFORE THE WEBSITE GOES PUBLIC
+  1. The email and Instagram on it are made up. Open Website > index.html in a text editor, search for CONFIG, and put in the real ones.
+  2. The booking form writes a message for the customer to copy or email. It does not send by itself.
+  3. The drinks and the "We bring / You bring" lists are samples. They sit just below CONFIG.
+  4. Check nobody else already owns the name.

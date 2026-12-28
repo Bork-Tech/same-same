@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Same Same loop, frame by frame</title>
+<style>body{margin:0;background:#888}canvas{display:block}</style><canvas id="out" width="1080" height="1080"></canvas><canvas id="gl" style="width:1080px;height:1080px;position:absolute;left:-9999px"></canvas>
+<script src="../three.min.js"></script><script src="../../brand/wordmark.js"></script><script src="../mascot.js"></script>
+<script>
+// Everything is laid out in a 1080 square: the two words share one line, the duo stand on the two letters m, the ground splits between the words.
+const L=6,X0=44,NARROW=366,WIDE=606,GAP=20,H=128,TOP=716,U=183,lerp=(a,b,t)=>a+(b-a)*t;
+const word=k=>{const w=lerp(NARROW,WIDE,k),f=SS.fit(w,H);return{w,...f,m:lerp(2666,4950,f.t)*f.sx}};
+const place=(i,k)=>{const a=word(i?1-k:k);return((i?X0+a.w+GAP+word(k).m:X0+a.m)-540)/U};
+const script=(t,A,B,C)=>{if(t<2.5)C.wave.f((t-.12)*1.2,A,B);if(t>2.05&&t<3.8)C.swap.f(t-2.05,A,B,0,0,0,1);else if(t>=3.8)C.swap.f(t-3.8,A,B,1,0,0,1);
+  const h=(a,b)=>t>a&&t<b?1:0;A.happy+=h(3.42,3.95);B.happy+=h(3.5,4.0)};
+const duo=Sames.mount(document.getElementById('gl'),{manual:true,pixelRatio:1,shadow:false,loop:L,script,blinks:[[.05,2.5,5.55],[.3,2.45,5.7]],placeX:place,feet:k=>lerp(.215,.33,k),view:{w:1080/U,h:1080/U,y:(TOP-540)/U,tilt:.06}});
+const out=document.getElementById('out'),x=out.getContext('2d');
+let n=-1;duo.step(L-1/120); // run one whole lap first, so every spring is already in the loop
+function frame(bare){n++;if(n)duo.step(1/30);duo.draw();return paint(bare)}
+function paint(bare){const[a,b]=duo.shape,wa=word(a),wb=word(b),split=X0+wa.w+GAP/2;x.clearRect(0,0,1080,1080);
+  if(!bare){x.fillStyle='#9CC93F';x.fillRect(0,0,1080,1080);x.fillStyle='#FF9DBB';x.fillRect(split,0,1080,1080)}
+  x.fillStyle='#142008';for(const[w,l]of[[wa,X0],[wb,X0+wa.w+GAP]]){x.save();x.translate(l,TOP-SS.top*w.sy);x.scale(w.sx,w.sy);x.fill(new Path2D(SS.d(w.t)));x.restore()}
+  x.drawImage(duo._.ren.domElement,0,0,1080,1080);return out}
+</script>
